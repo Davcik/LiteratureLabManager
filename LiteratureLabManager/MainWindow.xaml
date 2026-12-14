@@ -1,0 +1,138 @@
+<Window x:Class="LiteratureLabManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Literature Lab Manager"
+        Icon="Assets/app.ico"
+        Width="940" Height="720" MinWidth="760" MinHeight="560"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource Panel}"
+        FontFamily="Segoe UI" FontSize="13">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,12">
+            <Image Source="Assets/app.png" Width="36" Height="36" Margin="0,0,12,0" DockPanel.Dock="Left" />
+            <StackPanel>
+                <TextBlock Text="Literature Lab Manager" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource Accent}" />
+                <TextBlock Foreground="{StaticResource Muted}">
+                    <Run Text="Literature Lab is" />
+                    <Run Text="{Binding LabStateText, Mode=OneWay}" FontWeight="SemiBold" />
+                </TextBlock>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- Main controls -->
+        <WrapPanel Grid.Row="1" Margin="0,0,0,4">
+            <Button Content="Start" Command="{Binding StartCommand}" />
+            <Button Content="Stop" Command="{Binding StopCommand}" />
+            <Button Content="Restart" Command="{Binding RestartCommand}" />
+            <Button Content="Open Literature Lab" Command="{Binding OpenCommand}" Style="{StaticResource PrimaryButton}" MinWidth="160" />
+            <Button Content="Open in browser" Command="{Binding OpenInBrowserCommand}" />
+        </WrapPanel>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="2*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- System status -->
+            <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="System status" Style="{StaticResource SectionTitle}" />
+                    <ItemsControl ItemsSource="{Binding Components}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="20" />
+                                        <ColumnDefinition Width="130" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Ellipse x:Name="Dot" Width="10" Height="10" Fill="#A0A6B0" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Name}" FontWeight="SemiBold" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Detail}" TextWrapping="Wrap" Foreground="{StaticResource Muted}" />
+                                </Grid>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding Level}" Value="Ok">
+                                        <Setter TargetName="Dot" Property="Fill" Value="#2E9E5B" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Level}" Value="Warning">
+                                        <Setter TargetName="Dot" Property="Fill" Value="#E0A526" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Level}" Value="Error">
+                                        <Setter TargetName="Dot" Property="Fill" Value="#C8423B" />
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{Binding ActivityText}" Margin="0,10,0,0" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <!-- Maintenance -->
+            <Border Grid.Row="0" Grid.RowSpan="2" Grid.Column="2" Style="{StaticResource Card}" VerticalAlignment="Top">
+                <StackPanel>
+                    <TextBlock Text="Backups" Style="{StaticResource SectionTitle}" />
+                    <WrapPanel>
+                        <Button Content="Back up now" Command="{Binding BackupCommand}" />
+                        <Button Content="Restore..." Command="{Binding RestoreCommand}" />
+                    </WrapPanel>
+                    <TextBlock Text="{Binding BackupText}" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,4" />
+                    <TextBlock Margin="0,0,0,14">
+                        <Hyperlink Command="{Binding OpenBackupFolderCommand}">Open backup folder</Hyperlink>
+                    </TextBlock>
+
+                    <TextBlock Text="Updates" Style="{StaticResource SectionTitle}" />
+                    <Button Content="Check for updates" Command="{Binding CheckUpdatesCommand}" HorizontalAlignment="Left" />
+                    <TextBlock Text="{Binding UpdateText}" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,14" />
+
+                    <TextBlock Text="Folders and settings" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Margin="0,0,0,4">
+                        <Hyperlink Command="{Binding OpenDataFolderCommand}">Open data folder</Hyperlink>
+                    </TextBlock>
+                    <TextBlock Margin="0,0,0,10">
+                        <Hyperlink Command="{Binding OpenLogsCommand}">Open logs</Hyperlink>
+                    </TextBlock>
+                    <Button Content="Settings..." Command="{Binding SettingsCommand}" HorizontalAlignment="Left" />
+                </StackPanel>
+            </Border>
+
+            <!-- Log -->
+            <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource Card}" Margin="0">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top">
+                        <TextBlock Text="Log" Style="{StaticResource SectionTitle}" />
+                        <TextBlock HorizontalAlignment="Right">
+                            <Hyperlink Command="{Binding ClearLogCommand}">Clear</Hyperlink>
+                        </TextBlock>
+                    </DockPanel>
+                    <ListBox x:Name="LogList" ItemsSource="{Binding LogLines}"
+                             FontFamily="Cascadia Mono, Consolas" FontSize="11.5"
+                             BorderThickness="0" Background="#FBFBFC"
+                             VirtualizingPanel.IsVirtualizing="True"
+                             ScrollViewer.HorizontalScrollBarVisibility="Auto" />
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <!-- Busy bar -->
+        <DockPanel Grid.Row="3" Margin="0,10,0,0" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}">
+            <ProgressBar IsIndeterminate="True" Width="160" Height="6" Margin="0,0,10,0" DockPanel.Dock="Left" />
+            <TextBlock Text="{Binding BusyText}" Foreground="{StaticResource Muted}" />
+        </DockPanel>
+    </Grid>
+</Window>

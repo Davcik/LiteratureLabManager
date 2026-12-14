@@ -1,0 +1,49 @@
+<Window x:Class="LiteratureLabManager.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings - Literature Lab Manager"
+        Icon="Assets/app.ico"
+        Width="640" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{StaticResource Panel}" FontFamily="Segoe UI" FontSize="13">
+    <StackPanel Margin="18">
+
+        <TextBlock Text="Literature Lab folder" FontWeight="SemiBold" />
+        <TextBlock Text="The folder that contains start.bat, requirements.txt and the app folder." Foreground="{StaticResource Muted}" Margin="0,2,0,6" />
+        <DockPanel Margin="0,0,0,2">
+            <Button Content="Browse..." DockPanel.Dock="Right" Margin="8,0,0,0" Click="BrowseLab_Click" />
+            <TextBox x:Name="LabFolderBox" Padding="4" VerticalContentAlignment="Center" TextChanged="LabFolderBox_TextChanged" />
+        </DockPanel>
+        <TextBlock x:Name="LabFolderHint" Margin="0,0,0,14" FontSize="12" />
+
+        <TextBlock Text="Ollama" FontWeight="SemiBold" />
+        <TextBlock Text="Command or full path of ollama.exe, used when Ollama is not already running." Foreground="{StaticResource Muted}" Margin="0,2,0,6" />
+        <DockPanel Margin="0,0,0,14">
+            <Button Content="Browse..." DockPanel.Dock="Right" Margin="8,0,0,0" Click="BrowseOllama_Click" />
+            <TextBox x:Name="OllamaBox" Padding="4" VerticalContentAlignment="Center" />
+        </DockPanel>
+
+        <TextBlock Text="Backups" FontWeight="SemiBold" />
+        <DockPanel Margin="0,6,0,6">
+            <Button Content="Browse..." DockPanel.Dock="Right" Margin="8,0,0,0" Click="BrowseBackup_Click" />
+            <TextBox x:Name="BackupFolderBox" Padding="4" VerticalContentAlignment="Center" />
+        </DockPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+            <TextBlock Text="Backups to keep (0 = keep all):" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBox x:Name="KeepBox" Width="60" Padding="4" />
+        </StackPanel>
+
+        <TextBlock Text="Behaviour" FontWeight="SemiBold" Margin="0,0,0,6" />
+        <CheckBox x:Name="StartLabBox" Content="Start Literature Lab when the manager opens" Margin="0,0,0,6" />
+        <CheckBox x:Name="StartOllamaBox" Content="Start Ollama if it is not running" Margin="0,0,0,6" />
+        <CheckBox x:Name="AutoRestartBox" Content="Restart Literature Lab automatically if it stops unexpectedly" Margin="0,0,0,6" />
+        <CheckBox x:Name="TrayBox" Content="Keep running in the notification area when this window is closed" Margin="0,0,0,6" />
+        <CheckBox x:Name="AppWindowBox" Content="Open Literature Lab in its own window (otherwise in the default browser)" Margin="0,0,0,6" />
+        <CheckBox x:Name="AutoStartBox" Content="Start the manager when I sign in to Windows (in the notification area)" Margin="0,0,0,18" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Save" IsDefault="True" Style="{StaticResource PrimaryButton}" Click="Save_Click" />
+            <Button Content="Cancel" IsCancel="True" Margin="0,0,0,8" />
+        </StackPanel>
+    </StackPanel>
+</Window>
