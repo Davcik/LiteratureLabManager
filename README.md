@@ -1,5 +1,12 @@
 # Literature Lab Manager
 
+
+<img width="919" height="705" alt="image" src="https://github.com/user-attachments/assets/5683acc3-2697-4704-9933-84a9c61e54ae" />
+
+<img width="1261" height="844" alt="image" src="https://github.com/user-attachments/assets/fc3526e9-ac52-4ecb-8f3f-95a8c40a8484" />
+
+
+
 A Windows desktop application (C#, WPF, .NET 10) that runs and develops on [Literature Lab](https://github.com/Davcik/literature_lab) by [Dries Faems](https://github.com/DriesFaems). It does not replace or modify Literature Lab: the Python/FastAPI backend, the Ollama models and the SQLite library remain exactly as they are, and the manager acts as their controller and UI.
 
 ## What it does
