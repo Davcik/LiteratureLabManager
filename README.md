@@ -5,14 +5,13 @@ A Windows desktop application (C#, WPF, .NET 10) that runs and develops on [Lite
 ## What it does
 
 - **Start, Stop, Restart, Open.** Start performs the same preparation as `start.bat` (Python environment, packages, `config.json`, Ollama) but without a console window, then launches `uvicorn app.main:app`. Packages are reinstalled only when `requirements.txt` has changed. Literature Lab opens in its own window (Microsoft Edge WebView2) or, if preferred, in the default browser.
-- **System status.** Every three seconds the manager checks Literature Lab (`/api/status`), Ollama, the chat model and the embedding model named in `config.json`, and the SQLite library file. It also shows what the background worker is doing (papers waiting for the wiki, metadata lookups, indexing, and the paper currently being processed).
+- **System status.** Every few seconds, the manager checks Literature Lab (`/api/status`), Ollama, the chat model and the embedding model named in `config.json`, and the SQLite library file. It also shows what the background worker is doing (papers waiting for the wiki, metadata lookups, indexing, and the paper currently being processed).
 - **Safe stopping.** Stopping ends the backend in the same way as `start.bat` does, so the manager warns when papers are still being processed; interrupted papers are processed again from the start at the next launch.
 - **Instances started elsewhere.** If Literature Lab was started with `start.bat`, the manager recognises it and can stop it.
 - **Automatic recovery.** If the backend stops unexpectedly, it is restarted (at most three times in ten minutes).
 - **Notification area.** Closing the window keeps the manager running beside the clock; the icon's menu offers Open, Start, Stop and Exit. Exiting stops a backend that the manager started.
 - **Start with Windows** (optional), in the notification area.
 - **Backup and restore.** A backup is a zip of the data folder (library database, PDFs, wikis and page history, notes, podcasts, trash) plus `config.json`; the downloadable voice model is omitted. Literature Lab is stopped while the backup is written and restarted afterwards. Restoring never deletes anything: the current data folder is renamed to `data.before-restore-<date>` first.
-- **Updates.** When the Literature Lab folder is a git clone, the manager reports new commits on its upstream branch and can apply them with `git pull --ff-only`, which never overwrites local changes.
 
 ## Requirements
 
