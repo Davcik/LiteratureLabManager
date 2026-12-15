@@ -58,4 +58,4 @@ LiteratureLabManager/
 
 ## Licence
 
-Literature Lab is MIT-licensed (© its authors). This manager is a separate program that starts it as a process and talks to it over its local HTTP API.
+LiteratureLabManager is MIT-licensed (©Nebojsa Davcik). This manager is a separate program that starts it as a process and communicates with it over its local HTTP API.
