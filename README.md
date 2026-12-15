@@ -1,6 +1,6 @@
 # Literature Lab Manager
 
-A Windows desktop application (C#, WPF, .NET 10) that runs and looks after [Literature Lab](https://github.com/Davcik/literature_lab) by [Dries Faems](https://github.com/DriesFaems). It does not replace or modify Literature Lab: the Python/FastAPI backend, the Ollama models and the SQLite library remain exactly as they are, and the manager acts as their controller.
+A Windows desktop application (C#, WPF, .NET 10) that runs and develops on [Literature Lab](https://github.com/Davcik/literature_lab) by [Dries Faems](https://github.com/DriesFaems). It does not replace or modify Literature Lab: the Python/FastAPI backend, the Ollama models and the SQLite library remain exactly as they are, and the manager acts as their controller.
 
 ## What it does
 
@@ -25,7 +25,7 @@ A Windows desktop application (C#, WPF, .NET 10) that runs and looks after [Lite
 
 1. Open `LiteratureLabManager.sln` in Visual Studio. The WebView2 package is restored automatically.
 2. Press **F5** to run, or choose **Build > Publish** to create a stand-alone folder.
-3. On first start the manager looks for Literature Lab in the usual places (for example `Documents\GitHub\literature_lab`); if it is not found, choose the folder in Settings.
+3. On first start, the manager looks for Literature Lab in the usual places (for example `Documents\GitHub\literature_lab`); if it is not found, choose the folder in Settings.
 
 From a command prompt: `dotnet run --project LiteratureLabManager`.
 
