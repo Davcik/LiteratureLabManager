@@ -22,8 +22,7 @@ namespace LiteratureLabManager.Models
         public string ConfigPath => Path.Combine(LabFolder, "config.json");
         public string ExampleConfigPath => Path.Combine(LabFolder, "config.example.json");
 
-        /// <summary>Absolute data folder; relative paths are relative to the Literature Lab folder, as in app/config.py.</summary>
-        public string DataDir => Path.IsPathRooted(DataDirSetting)
+       public string DataDir => Path.IsPathRooted(DataDirSetting)
             ? DataDirSetting
             : Path.GetFullPath(Path.Combine(LabFolder, DataDirSetting));
 
@@ -55,7 +54,6 @@ namespace LiteratureLabManager.Models
             return cfg;
         }
 
-        /// <summary>True when the folder looks like a Literature Lab checkout.</summary>
         public static bool IsLabFolder(string? folder) =>
             !string.IsNullOrWhiteSpace(folder)
             && File.Exists(Path.Combine(folder, "app", "main.py"))
