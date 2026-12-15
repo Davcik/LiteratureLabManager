@@ -1,5 +1,9 @@
 # Literature Lab Manager
 
+Literature Lab Manager is a free Windows desktop companion for Literature Lab, an open-source research assistant that reads academic PDFs with a language model running locally and organises them into a linked, citable wiki. The manager starts the application and its local AI models with a single click. It monitors their health, restarts them after a failure, and makes and restores backups of the research library. Literature Lab itself runs on the researcher's own computer, so papers, notes and the database stay there, while Ollama provides the local models.
+
+Download: https://doi.org/10.5281/zenodo.25248176
+
 
 <img width="919" height="705" alt="image" src="https://github.com/user-attachments/assets/5683acc3-2697-4704-9933-84a9c61e54ae" />
 
