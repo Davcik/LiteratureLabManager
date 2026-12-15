@@ -5,6 +5,8 @@
 
 <img width="1261" height="844" alt="image" src="https://github.com/user-attachments/assets/fc3526e9-ac52-4ecb-8f3f-95a8c40a8484" />
 
+<img width="1261" height="842" alt="image" src="https://github.com/user-attachments/assets/60966e22-45b7-496f-a59c-d84a8f0946e8" />
+
 
 
 A Windows desktop application (C#, WPF, .NET 10) that runs and develops on [Literature Lab](https://github.com/Davcik/literature_lab) by [Dries Faems](https://github.com/DriesFaems). It does not replace or modify Literature Lab: the Python/FastAPI backend, the Ollama models and the SQLite library remain exactly as they are, and the manager acts as their controller and UI.
